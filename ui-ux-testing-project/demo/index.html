@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo UI/UX Testing với MCP Chrome</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">UI/UX Demo</div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">Trang chủ</a></li>
+                <li><a href="#features" class="nav-link">Tính năng</a></li>
+                <li><a href="#form" class="nav-link">Form</a></li>
+                <li><a href="#contact" class="nav-link">Liên hệ</a></li>
+            </ul>
+            <button class="mobile-menu-btn" aria-label="Menu">☰</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Chào mừng đến với Demo UI/UX Testing</h1>
+                <p>Sử dụng Claude Code + MCP Chrome để test giao diện người dùng</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" id="getStartedBtn">Bắt đầu ngay</button>
+                    <button class="btn btn-secondary" id="learnMoreBtn">Tìm hiểu thêm</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features">
+            <h2>Tính năng chính</h2>
+            <div class="feature-grid">
+                <div class="feature-card" data-testid="feature-1">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Kiểm tra tự động</h3>
+                    <p>Tự động kiểm tra các thành phần UI trên trang web</p>
+                </div>
+                <div class="feature-card" data-testid="feature-2">
+                    <div class="feature-icon">📱</div>
+                    <h3>Responsive Testing</h3>
+                    <p>Kiểm tra giao diện trên nhiều kích thước màn hình</p>
+                </div>
+                <div class="feature-card" data-testid="feature-3">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Performance</h3>
+                    <p>Đo lường và phân tích hiệu suất tải trang</p>
+                </div>
+                <div class="feature-card" data-testid="feature-4">
+                    <div class="feature-icon">♿</div>
+                    <h3>Accessibility</h3>
+                    <p>Kiểm tra khả năng tiếp cận (a11y) của trang web</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Form Section -->
+        <section id="form" class="form-section">
+            <h2>Form Demo</h2>
+            <form id="demoForm" class="demo-form">
+                <div class="form-group">
+                    <label for="fullName">Họ và tên *</label>
+                    <input type="text" id="fullName" name="fullName" required
+                           placeholder="Nhập họ và tên" aria-required="true">
+                    <span class="error-message" id="fullNameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required
+                           placeholder="example@email.com" aria-required="true">
+                    <span class="error-message" id="emailError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Số điện thoại</label>
+                    <input type="tel" id="phone" name="phone"
+                           placeholder="0123 456 789" pattern="[0-9]{10,11}">
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Chủ đề</label>
+                    <select id="subject" name="subject">
+                        <option value="">-- Chọn chủ đề --</option>
+                        <option value="support">Hỗ trợ kỹ thuật</option>
+                        <option value="feedback">Góp ý</option>
+                        <option value="partnership">Hợp tác</option>
+                        <option value="other">Khác</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Nội dung *</label>
+                    <textarea id="message" name="message" rows="4" required
+                              placeholder="Nhập nội dung tin nhắn..." aria-required="true"></textarea>
+                    <span class="error-message" id="messageError"></span>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="newsletter" name="newsletter">
+                    <label for="newsletter">Đăng ký nhận tin tức</label>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">Tôi đồng ý với <a href="#" id="termsLink">điều khoản sử dụng</a> *</label>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="submitBtn">Gửi</button>
+                    <button type="reset" class="btn btn-secondary" id="resetBtn">Xóa form</button>
+                </div>
+            </form>
+            <div id="formResult" class="form-result hidden"></div>
+        </section>
+
+        <!-- Interactive Elements Section -->
+        <section id="interactive" class="interactive-section">
+            <h2>Các thành phần tương tác</h2>
+
+            <!-- Tabs -->
+            <div class="tabs-container">
+                <div class="tabs" role="tablist">
+                    <button class="tab active" role="tab" data-tab="tab1" aria-selected="true">Tab 1</button>
+                    <button class="tab" role="tab" data-tab="tab2" aria-selected="false">Tab 2</button>
+                    <button class="tab" role="tab" data-tab="tab3" aria-selected="false">Tab 3</button>
+                </div>
+                <div class="tab-content">
+                    <div id="tab1" class="tab-panel active" role="tabpanel">
+                        <h4>Nội dung Tab 1</h4>
+                        <p>Đây là nội dung của tab đầu tiên. Bạn có thể kiểm tra việc chuyển đổi giữa các tab.</p>
+                    </div>
+                    <div id="tab2" class="tab-panel" role="tabpanel">
+                        <h4>Nội dung Tab 2</h4>
+                        <p>Đây là nội dung của tab thứ hai với một số thông tin khác.</p>
+                    </div>
+                    <div id="tab3" class="tab-panel" role="tabpanel">
+                        <h4>Nội dung Tab 3</h4>
+                        <p>Tab cuối cùng chứa nội dung bổ sung.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal -->
+            <div class="modal-demo">
+                <button class="btn btn-primary" id="openModalBtn">Mở Modal</button>
+            </div>
+
+            <!-- Accordion -->
+            <div class="accordion">
+                <div class="accordion-item">
+                    <button class="accordion-header" aria-expanded="false">
+                        Câu hỏi 1: MCP Chrome là gì?
+                        <span class="accordion-icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>MCP Chrome là một công cụ cho phép Claude Code tương tác trực tiếp với trình duyệt Chrome để thực hiện các tác vụ như chụp ảnh màn hình, click, điền form, và nhiều thao tác khác.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" aria-expanded="false">
+                        Câu hỏi 2: Làm thế nào để test UI/UX?
+                        <span class="accordion-icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>Bạn có thể sử dụng Claude Code kết hợp với MCP Chrome để tự động hóa việc kiểm tra các thành phần UI, accessibility, responsive design và performance của trang web.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" aria-expanded="false">
+                        Câu hỏi 3: Có thể test những gì?
+                        <span class="accordion-icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>Bạn có thể test: Form validation, Navigation, Responsive design, Accessibility (a11y), Performance metrics, Visual regression, và nhiều khía cạnh khác của UI/UX.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress & Loading -->
+            <div class="progress-demo">
+                <h4>Progress Bar</h4>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+                <button class="btn btn-secondary" id="startProgressBtn">Bắt đầu Progress</button>
+            </div>
+
+            <!-- Toast/Notification -->
+            <div class="notification-demo">
+                <h4>Notifications</h4>
+                <div class="notification-buttons">
+                    <button class="btn btn-success" id="successToastBtn">Success</button>
+                    <button class="btn btn-warning" id="warningToastBtn">Warning</button>
+                    <button class="btn btn-danger" id="errorToastBtn">Error</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Display Section -->
+        <section id="data" class="data-section">
+            <h2>Hiển thị dữ liệu</h2>
+
+            <!-- Table -->
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Tên</th>
+                            <th>Email</th>
+                            <th>Trạng thái</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr data-row-id="1">
+                            <td>1</td>
+                            <td>Nguyễn Văn A</td>
+                            <td>nguyenvana@email.com</td>
+                            <td><span class="status status-active">Hoạt động</span></td>
+                            <td>
+                                <button class="btn-icon" title="Xem">👁️</button>
+                                <button class="btn-icon" title="Sửa">✏️</button>
+                                <button class="btn-icon" title="Xóa">🗑️</button>
+                            </td>
+                        </tr>
+                        <tr data-row-id="2">
+                            <td>2</td>
+                            <td>Trần Thị B</td>
+                            <td>tranthib@email.com</td>
+                            <td><span class="status status-pending">Chờ duyệt</span></td>
+                            <td>
+                                <button class="btn-icon" title="Xem">👁️</button>
+                                <button class="btn-icon" title="Sửa">✏️</button>
+                                <button class="btn-icon" title="Xóa">🗑️</button>
+                            </td>
+                        </tr>
+                        <tr data-row-id="3">
+                            <td>3</td>
+                            <td>Lê Văn C</td>
+                            <td>levanc@email.com</td>
+                            <td><span class="status status-inactive">Không hoạt động</span></td>
+                            <td>
+                                <button class="btn-icon" title="Xem">👁️</button>
+                                <button class="btn-icon" title="Sửa">✏️</button>
+                                <button class="btn-icon" title="Xóa">🗑️</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="page-btn" disabled>&laquo; Trước</button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">Sau &raquo;</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal -->
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="closeModalBtn" aria-label="Đóng">&times;</button>
+            <h3 id="modalTitle">Modal Demo</h3>
+            <p>Đây là một modal demo. Bạn có thể kiểm tra việc mở/đóng modal, focus trap, và các tương tác khác.</p>
+            <div class="modal-actions">
+                <button class="btn btn-primary" id="modalConfirmBtn">Xác nhận</button>
+                <button class="btn btn-secondary" id="modalCancelBtn">Hủy</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 UI/UX Testing Demo. Được tạo cho Claude Code + MCP Chrome.</p>
+            <div class="footer-links">
+                <a href="#" id="privacyLink">Chính sách bảo mật</a>
+                <a href="#" id="tosLink">Điều khoản</a>
+                <a href="#" id="helpLink">Trợ giúp</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
